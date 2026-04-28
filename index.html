@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Labo-lecture - Packet Tracer : de Telnet vers SSH pour accéder à S1 à distance</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="style_print.css" media="print" rel="stylesheet"/>
+<link href="unified_style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+<script defer="" src="unified_script.js"></script>
+</head>
+<body id="top">
+<a aria-label="Retour en haut" class="back-to-top" href="#top">↑</a>
+<main class="document">
+<header class="document-header">
+<section aria-label="En-tête du cours" class="course-banner">
+<div class="banner-left">
+<div class="banner-photo-wrap">
+<img alt="Anis Ghaieb" class="banner-photo" src="img/anis.png"/>
+</div>
+<div class="banner-left-info">
+<p class="banner-name">Anis Ghaieb</p>
+<p class="banner-email">baniss2002@gmail.com</p>
+</div>
+</div>
+<div class="banner-center">
+<p class="banner-course">
+<span class="banner-course-line">RÉSEAUX INFORMATIQUES</span>
+<span class="banner-course-line">TELNET ET SSH DANS PACKET TRACER</span>
+</p>
+</div>
+<div class="banner-right">
+<img alt="Collège Universel" class="banner-logo" src="img/college.png"/>
+<p class="banner-college">
+<span class="banner-college-main">Collège Universel</span>
+<span class="banner-college-sub">Campus Montréal</span>
+</p>
+</div>
+</section>
+
+<section aria-label="Équipe" class="team-panel">
+<div class="team-panel-head"><h2 class="team-panel-title">Équipe</h2></div>
+<div class="team-grid">
+<label class="team-field" for="teamMember1"><span class="team-label">Nom1 :</span><input autocomplete="off" class="team-member-input" id="teamMember1" placeholder="Nom de l’étudiant 1" type="text"/></label>
+<label class="team-field" for="teamMember2"><span class="team-label">Nom2 :</span><input autocomplete="off" class="team-member-input" id="teamMember2" placeholder="Nom de l’étudiant 2" type="text"/></label>
+<label class="team-field" for="teamMember3"><span class="team-label">Nom3 :</span><input autocomplete="off" class="team-member-input" id="teamMember3" placeholder="Nom de l’étudiant 3" type="text"/></label>
+<label class="team-field" for="teamMember4"><span class="team-label">Nom4 :</span><input autocomplete="off" class="team-member-input" id="teamMember4" placeholder="Nom de l’étudiant 4" type="text"/></label>
+</div>
+</section>
+
+<div aria-hidden="true" class="team-print-card" id="teamPrint"></div>
+
+<div class="document-hero">
+<figure class="content-figure hero-figure">
+<img alt="Illustration du chapitre" class="content-image hero-image" src="img/chap.png"/>
+</figure>
+<p class="document-kicker">réseau — labo-lecture guidé</p>
+<h1 class="document-title">Labo-lecture : passer de Telnet à SSH pour accéder à S1 à distance depuis Laptop1</h1>
+<p class="document-intro">
+Dans ce labo, vous repartez de la topologie Telnet déjà vue en classe, vous corrigez une anomalie d’adressage, vous observez un risque réel lié à Telnet, puis vous remplacez cet accès par une configuration SSH complète et testée. Les questions pratiques se verrouillent dès la première réponse. Le code de validation affiché au début du labo doit être communiqué à l’enseignant avant de commencer et doit apparaître dans le PDF final.
+</p>
+
+<div class="session-code-warning">
+<strong>Indication importante :</strong> l’utilisation des moyens de recherche est autorisée pour réaliser ce labo. L’objectif principal est d’établir un accès SSH fonctionnel de <strong>Laptop1</strong> vers le switch <strong>S1</strong>. Pour y arriver, certaines incompatibilités peuvent avoir été placées volontairement dans la topologie, notamment au niveau des ports, des interfaces ou des adresses IP. Vous devez donc démontrer votre capacité à diagnostiquer les problèmes, corriger ce qui empêche la connexion et vérifier le résultat final. Pour éviter le partage de captures entre les équipes, vous devez aussi renommer au moins <strong>deux PC</strong> avec les prénoms de <strong>deux membres de votre équipe</strong>. À la fin du labo, le fichier Packet Tracer <strong>.pkt</strong> doit également être remis dans <strong>Travaux</strong>. Si l’accès SSH de <strong>Laptop1</strong> vers <strong>S1</strong> fonctionne correctement à la fin du labo, le travail sera considéré comme valide.
+</div>
+
+<div class="session-code-card">
+<div class="session-code-label">Communiquer ce code à votre enseignant :</div>
+<div class="session-code-value" data-session-code>------</div>
+<div class="session-code-meta">Généré au chargement du labo le <span data-session-stamp>--/--/----</span></div>
+<div class="session-code-warning">Si la page est actualisée ou rouverte, un nouveau code est généré et les réponses du QCM pratique repartent à zéro pour cette nouvelle session.</div>
+</div>
+</div>
+
+<section aria-label="Vue d’ensemble du labo" class="document-overview">
+<div class="overview-panel">
+<h2 class="overview-title">table des matières</h2>
+<nav aria-label="Table des matières du labo" class="toc-nav">
+<ul class="toc-list">
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-1">Partie 1 — Réaliser la topologie et corriger l’anomalie</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-2">Partie 2 — Observer Telnet et relever un risque</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-3">Partie 3 — Remplacer Telnet par un accès SSH sécurisé</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-4">Partie 4 — Bilan final</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#grille-evaluation">Grille d’évaluation</a></li>
+<li class="toc-item toc-level-1 toc-item-export"><a class="toc-link" href="#export">Exportation en PDF</a></li>
+</ul>
+</nav>
+</div>
+<div class="overview-panel">
+<h2 class="overview-title">objectifs du labo</h2>
+<ul class="goal-list">
+<li>Reproduire exactement une topologie Packet Tracer déjà étudiée, avec les mêmes noms, équipements, câblage et ports.</li>
+<li>Repérer et corriger une anomalie d’accès réseau sur Laptop1 sans modifier le reste du plan d’adressage.</li>
+<li>Observer une configuration Telnet réelle et relever un risque concret à partir d’une commande de vérification.</li>
+<li>Configurer SSH sur S1 avec des étapes très précises, puis tester l’accès distant sécurisé depuis Laptop1.</li>
+<li>Répondre à un QCM pratique verrouillé, directement lié aux manipulations réellement effectuées.</li>
+</ul>
+</div>
+</section>
+</header>
+
+<section class="part" id="partie-1">
+<div class="part-header"><h2 class="part-title">Partie 1 — Réaliser la topologie et corriger l’anomalie</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p1-s1">Reproduire exactement la topologie de référence</h3>
+<div class="section-body">
+<p>Dans cette partie, vous ne recevez pas les étapes détaillées de construction. Vous devez <strong>reproduire exactement</strong> la topologie déjà vue en classe, avec <strong>les mêmes noms</strong>, <strong>les mêmes équipements</strong>, <strong>le même câblage</strong> et <strong>les mêmes ports</strong>. Ensuite, vous devez corriger l’anomalie d’adressage présente sur <strong>Laptop1</strong>, sans modifier le reste du plan.</p>
+
+<figure class="content-figure">
+<img alt="Topologie de configuration entre Laptop1 et S1" class="content-image" src="img/topologie-acces-configuration.png"/>
+<figcaption class="content-caption">Topologie de référence à reconstruire exactement dans Packet Tracer.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Liaison</th><th>Ports imposés</th><th>Réseau concerné</th></tr>
+</thead>
+<tbody>
+<tr><td>R0 ↔ S1</td><td>R0 G0/0/0 ↔ S1 Gi0/1</td><td>192.168.10.0/24</td></tr>
+<tr><td>R0 ↔ S2</td><td>R0 G0/0/1 ↔ S2 Gi0/1</td><td>192.168.20.0/24</td></tr>
+<tr><td>S1 ↔ PC1</td><td>S1 Fa0/2 ↔ PC1 Fa0</td><td>VLAN 10</td></tr>
+<tr><td>S1 ↔ PC2</td><td>S1 Fa0/3 ↔ PC2 Fa0</td><td>VLAN 10</td></tr>
+<tr><td>S2 ↔ PC3</td><td>S2 Fa0/2 ↔ PC3 Fa0</td><td>VLAN 20</td></tr>
+<tr><td>S2 ↔ Laptop1</td><td>S2 Fa0/3 ↔ Laptop1 Fa0</td><td>VLAN 20</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Équipement</th><th>Adresse IP attendue</th><th>Masque</th><th>Passerelle</th></tr>
+</thead>
+<tbody>
+<tr><td>PC1</td><td>192.168.10.3</td><td>255.255.255.0</td><td>192.168.10.1</td></tr>
+<tr><td>PC2</td><td>192.168.10.4</td><td>255.255.255.0</td><td>192.168.10.1</td></tr>
+<tr><td>PC3</td><td>192.168.20.3</td><td>255.255.255.0</td><td>192.168.20.1</td></tr>
+<tr><td>Laptop1</td><td>à corriger dans le bon réseau</td><td>255.255.255.0</td><td>192.168.20.1</td></tr>
+<tr><td>S1 — interface VLAN 10</td><td>192.168.10.2</td><td>255.255.255.0</td><td>192.168.10.1</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout spaced-block">
+<strong>Consigne :</strong> la correction attendue concerne seulement l’anomalie de l’adresse sur <strong>Laptop1</strong>. Le reste de la topologie doit rester conforme au TP de départ.
+</div>
+
+<div class="proof callout spaced-block" data-proof-id="p1-proof-topology">
+<div class="proof-head">
+<div><strong>Capture obligatoire :</strong> montrez la topologie Packet Tracer complète avec les bons noms, les bons équipements, les bons câbles et les bons ports.</div>
+</div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty">
+<button class="btnCapture proofInsertLink" type="button">Insérer</button>
+ici la capture demandée.
+<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div>
+</div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden="" type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+
+<div class="proof callout spaced-block" data-proof-id="p1-proof-laptop-ip">
+<div class="proof-head">
+<div><strong>Capture obligatoire :</strong> montrez l’écran <strong>IP Configuration</strong> de <strong>Laptop1</strong> après correction de l’anomalie.</div>
+</div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty">
+<button class="btnCapture proofInsertLink" type="button">Insérer</button>
+ici la capture demandée.
+<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div>
+</div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden="" type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-block qcm-section">
+<h3 class="section-title">QCM pratique de la partie 1</h3>
+<div class="section-body">
+<div class="callout spaced-block qcm-intro">
+<strong>Consigne :</strong> une seule réponse est correcte par question. Dès qu’une réponse est choisie, la question se verrouille définitivement pour la session courante.
+</div>
+
+<div class="qcm-score-panel">
+<div>Score de la partie 1 : <strong><span data-qcm-score-target="part1">0</span>/<span data-qcm-count-target="part1">4</span></strong></div>
+</div>
+
+<section class="section-block qcm-block" data-correct="" data-part-score="part1" data-qcm-id="q1" data-qcm-kind="session-code">
+<h3 class="section-title"><span class="qcm-badge">Question 1</span></h3>
+<div class="section-body">
+<p class="qcm-question">Quel code de validation as-tu communiqué à l’enseignant au début de cette session ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q1" type="radio" value="" data-session-code-option="correct"/><span class="qcm-option-text" data-session-code-option-text="correct">------</span></label>
+<label class="qcm-option"><input name="qcm_q1" type="radio" value="" data-session-code-option="alt1"/><span class="qcm-option-text" data-session-code-option-text="alt1">------</span></label>
+<label class="qcm-option"><input name="qcm_q1" type="radio" value="" data-session-code-option="alt2"/><span class="qcm-option-text" data-session-code-option-text="alt2">------</span></label>
+<label class="qcm-option"><input name="qcm_q1" type="radio" value="" data-session-code-option="alt3"/><span class="qcm-option-text" data-session-code-option-text="alt3">------</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q1"></div>
+</div>
+</section>
+
+<section class="section-block qcm-block" data-correct="Fa0/3" data-part-score="part1" data-qcm-id="q2">
+<h3 class="section-title"><span class="qcm-badge">Question 2</span></h3>
+<div class="section-body">
+<p class="qcm-question">Dans la topologie reconstruite, sur quel port de <strong>S2</strong> est branché <strong>Laptop1</strong> ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q2" type="radio" value="Fa0/2"/><span class="qcm-option-text">Fa0/2</span></label>
+<label class="qcm-option"><input name="qcm_q2" type="radio" value="Fa0/3"/><span class="qcm-option-text">Fa0/3</span></label>
+<label class="qcm-option"><input name="qcm_q2" type="radio" value="Gi0/1"/><span class="qcm-option-text">Gi0/1</span></label>
+<label class="qcm-option"><input name="qcm_q2" type="radio" value="Console"/><span class="qcm-option-text">Console</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q2"></div>
+</div>
+</section>
+
+<section class="section-block qcm-block" data-correct="192.168.20.1" data-part-score="part1" data-qcm-id="q3">
+<h3 class="section-title"><span class="qcm-badge">Question 3</span></h3>
+<div class="section-body">
+<p class="qcm-question">Après correction de l’anomalie, quelle passerelle par défaut doit être configurée sur <strong>Laptop1</strong> ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q3" type="radio" value="192.168.10.1"/><span class="qcm-option-text">192.168.10.1</span></label>
+<label class="qcm-option"><input name="qcm_q3" type="radio" value="192.168.10.2"/><span class="qcm-option-text">192.168.10.2</span></label>
+<label class="qcm-option"><input name="qcm_q3" type="radio" value="192.168.20.1"/><span class="qcm-option-text">192.168.20.1</span></label>
+<label class="qcm-option"><input name="qcm_q3" type="radio" value="192.168.20.2"/><span class="qcm-option-text">192.168.20.2</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q3"></div>
+</div>
+</section>
+
+<section class="section-block qcm-block" data-correct="G0/0/0" data-part-score="part1" data-qcm-id="q4">
+<h3 class="section-title"><span class="qcm-badge">Question 4</span></h3>
+<div class="section-body">
+<p class="qcm-question">Quelle interface de <strong>R0</strong> doit relier le routeur à <strong>S1</strong> dans cette activité ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q4" type="radio" value="G0/0/0"/><span class="qcm-option-text">G0/0/0</span></label>
+<label class="qcm-option"><input name="qcm_q4" type="radio" value="G0/0/1"/><span class="qcm-option-text">G0/0/1</span></label>
+<label class="qcm-option"><input name="qcm_q4" type="radio" value="Fa0/0"/><span class="qcm-option-text">Fa0/0</span></label>
+<label class="qcm-option"><input name="qcm_q4" type="radio" value="S0/0/0"/><span class="qcm-option-text">S0/0/0</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q4"></div>
+</div>
+</section>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-2">
+<div class="part-header"><h2 class="part-title">Partie 2 — Observer Telnet et relever un risque</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p2-s1">Observation demandée sans explication</h3>
+<div class="section-body">
+<p>Réalise les observations demandées ci-dessous. N’ajoute aucune étape non demandée. Regarde ce qui apparaît réellement dans ta configuration et dans ta session distante, puis réponds avec tes propres mots.</p>
+
+<div class="codewrap">
+<div class="codebar">
+<span class="codelabel">Commande à taper sur S1</span>
+<button class="copybtn" data-copy-target="cmd-p2-vty" type="button">Copier</button>
+</div>
+<pre class="shell" id="cmd-p2-vty"><span class="prompt">S1# </span>show running-config | section line vty</pre>
+</div>
+
+<div class="codewrap">
+<div class="codebar">
+<span class="codelabel">Commande à taper depuis Laptop1</span>
+<button class="copybtn" data-copy-target="cmd-p2-telnet" type="button">Copier</button>
+</div>
+<pre class="shell" id="cmd-p2-telnet"><span class="prompt">Laptop1&gt; </span>telnet 192.168.10.2</pre>
+</div>
+
+<div class="callout spaced-block">
+<strong>À saisir :</strong> quel défaut ou quel risque observes-tu avec cet accès à distance par <strong>Telnet</strong> dans ce labo ?
+<div class="answer-area">
+<textarea class="team-input answerbox-large persist-field" id="p2-answer" placeholder="Écris ici ton observation..."></textarea>
+</div>
+</div>
+
+<div class="proof callout spaced-block" data-proof-id="p2-proof-vty-telnet">
+<div class="proof-head">
+<div><strong>Capture obligatoire :</strong> montrez la sortie de <strong>show running-config | section line vty</strong> sur <strong>S1</strong>.</div>
+</div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty">
+<button class="btnCapture proofInsertLink" type="button">Insérer</button>
+ici la capture demandée.
+<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div>
+</div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden="" type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+
+<div class="proof callout spaced-block" data-proof-id="p2-proof-telnet-session">
+<div class="proof-head">
+<div><strong>Capture obligatoire :</strong> montrez la session <strong>Telnet</strong> depuis <strong>Laptop1</strong> jusqu’au prompt <strong>S1#</strong>.</div>
+</div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty">
+<button class="btnCapture proofInsertLink" type="button">Insérer</button>
+ici la capture demandée.
+<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div>
+</div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden="" type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-block qcm-section">
+<h3 class="section-title">QCM pratique de la partie 2</h3>
+<div class="section-body">
+<div class="qcm-score-panel">
+<div>Score de la partie 2 : <strong><span data-qcm-score-target="part2">0</span>/<span data-qcm-count-target="part2">3</span></strong></div>
+</div>
+
+<section class="section-block qcm-block" data-correct="telnet" data-part-score="part2" data-qcm-id="q5">
+<h3 class="section-title"><span class="qcm-badge">Question 5</span></h3>
+<div class="section-body">
+<p class="qcm-question">Dans ta capture de vérification, quelle valeur apparaît après <strong>transport input</strong> avant la migration vers SSH ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q5" type="radio" value="none"/><span class="qcm-option-text">none</span></label>
+<label class="qcm-option"><input name="qcm_q5" type="radio" value="ssh"/><span class="qcm-option-text">ssh</span></label>
+<label class="qcm-option"><input name="qcm_q5" type="radio" value="telnet"/><span class="qcm-option-text">telnet</span></label>
+<label class="qcm-option"><input name="qcm_q5" type="radio" value="all"/><span class="qcm-option-text">all</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q5"></div>
+</div>
+</section>
+
+<section class="section-block qcm-block" data-correct="telnet 192.168.10.2" data-part-score="part2" data-qcm-id="q6">
+<h3 class="section-title"><span class="qcm-badge">Question 6</span></h3>
+<div class="section-body">
+<p class="qcm-question">Quelle commande as-tu utilisée depuis <strong>Laptop1</strong> pour ouvrir la session distante dans cette partie ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q6" type="radio" value="ssh -l admin 192.168.10.2"/><span class="qcm-option-text">ssh -l admin 192.168.10.2</span></label>
+<label class="qcm-option"><input name="qcm_q6" type="radio" value="ping 192.168.10.2"/><span class="qcm-option-text">ping 192.168.10.2</span></label>
+<label class="qcm-option"><input name="qcm_q6" type="radio" value="telnet 192.168.10.2"/><span class="qcm-option-text">telnet 192.168.10.2</span></label>
+<label class="qcm-option"><input name="qcm_q6" type="radio" value="show ip ssh"/><span class="qcm-option-text">show ip ssh</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q6"></div>
+</div>
+</section>
+
+<section class="section-block qcm-block" data-correct="Le trafic n’est pas chiffré." data-part-score="part2" data-qcm-id="q7">
+<h3 class="section-title"><span class="qcm-badge">Question 7</span></h3>
+<div class="section-body">
+<p class="qcm-question">Quel énoncé décrit le mieux le risque observé avec <strong>Telnet</strong> dans ce labo ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q7" type="radio" value="Le trafic n’est pas chiffré."/><span class="qcm-option-text">Le trafic n’est pas chiffré.</span></label>
+<label class="qcm-option"><input name="qcm_q7" type="radio" value="Telnet nécessite obligatoirement des clés RSA."/><span class="qcm-option-text">Telnet nécessite obligatoirement des clés RSA.</span></label>
+<label class="qcm-option"><input name="qcm_q7" type="radio" value="Telnet bloque les lignes VTY 0 4."/><span class="qcm-option-text">Telnet bloque les lignes VTY 0 4.</span></label>
+<label class="qcm-option"><input name="qcm_q7" type="radio" value="Telnet ne permet jamais d’atteindre un switch."/><span class="qcm-option-text">Telnet ne permet jamais d’atteindre un switch.</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q7"></div>
+</div>
+</section>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-3">
+<div class="part-header"><h2 class="part-title">Partie 3 — Remplacer Telnet par un accès SSH sécurisé</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p3-s1">Configurer SSH sur S1 sans bloquer le test final</h3>
+<div class="section-body">
+<p>Dans cette partie, tu gardes la topologie et l’adressage fonctionnels. Les étapes ci-dessous sont volontairement guidées de manière très précise pour éviter les blocages. La configuration SSH doit être faite sur <strong>S1</strong>, puis testée depuis <strong>Laptop1</strong>.</p>
+
+<section class="subsection-block">
+<h4 class="subsection-title">Étape 1 — Préparer le switch S1</h4>
+<div class="subsection-body">
+<div class="codewrap">
+<div class="codebar">
+<span class="codelabel">Commandes à taper sur S1</span>
+<button class="copybtn" data-copy-target="cmd-p3-setup" type="button">Copier</button>
+</div>
+<pre class="shell" id="cmd-p3-setup"><span class="prompt">S1# </span>conf t
+<span class="prompt">S1(config)# </span>ip domain-name labo.local
+<span class="prompt">S1(config)# </span>username admin secret adminSSH123
+<span class="prompt">S1(config)# </span>crypto key generate rsa
+<span class="prompt">S1(config)# </span>1024
+<span class="prompt">S1(config)# </span>ip ssh version 2</pre>
+</div>
+</div>
+</section>
+
+<section class="subsection-block">
+<h4 class="subsection-title">Étape 2 — Remplacer l’accès VTY Telnet par SSH</h4>
+<div class="subsection-body">
+<div class="codewrap">
+<div class="codebar">
+<span class="codelabel">Commandes à taper sur S1</span>
+<button class="copybtn" data-copy-target="cmd-p3-vty" type="button">Copier</button>
+</div>
+<pre class="shell" id="cmd-p3-vty"><span class="prompt">S1(config)# </span>line vty 0 4
+<span class="prompt">S1(config-line)# </span>login local
+<span class="prompt">S1(config-line)# </span>transport input ssh
+<span class="prompt">S1(config-line)# </span>exit
+<span class="prompt">S1(config)# </span>end
+<span class="prompt">S1# </span>write memory</pre>
+</div>
+</div>
+</section>
+
+<section class="subsection-block">
+<h4 class="subsection-title">Étape 3 — Vérifier que SSH est bien actif</h4>
+<div class="subsection-body">
+<div class="codewrap">
+<div class="codebar">
+<span class="codelabel">Commandes de vérification sur S1</span>
+<button class="copybtn" data-copy-target="cmd-p3-verify" type="button">Copier</button>
+</div>
+<pre class="shell" id="cmd-p3-verify"><span class="prompt">S1# </span>show ip ssh
+<span class="prompt">S1# </span>show running-config | section line vty</pre>
+</div>
+<div class="proof callout spaced-block" data-proof-id="p3-proof-ssh-config">
+<div class="proof-head">
+<div><strong>Capture obligatoire :</strong> montrez la sortie de <strong>show ip ssh</strong> sur <strong>S1</strong>.</div>
+</div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty">
+<button class="btnCapture proofInsertLink" type="button">Insérer</button>
+ici la capture demandée.
+<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div>
+</div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden="" type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+
+<div class="proof callout spaced-block" data-proof-id="p3-proof-ssh-diff">
+<div class="proof-head">
+<div><strong>Capture obligatoire :</strong> montrez la sortie de <strong>show running-config | section line vty</strong> après migration pour prouver la différence avec la partie Telnet.</div>
+</div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty">
+<button class="btnCapture proofInsertLink" type="button">Insérer</button>
+ici la capture demandée.
+<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div>
+</div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden="" type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="subsection-block">
+<h4 class="subsection-title">Étape 4 — Tester l’accès distant depuis Laptop1 et modifier S1 à distance</h4>
+<div class="subsection-body">
+<div class="codewrap">
+<div class="codebar">
+<span class="codelabel">Commandes à taper depuis Laptop1</span>
+<button class="copybtn" data-copy-target="cmd-p3-laptop" type="button">Copier</button>
+</div>
+<pre class="shell" id="cmd-p3-laptop"><span class="prompt">Laptop1&gt; </span>ping 192.168.10.2
+<span class="prompt">Laptop1&gt; </span>ssh -l admin 192.168.10.2
+<span class="prompt">Password: </span>adminSSH123
+<span class="prompt">S1&gt; </span>enable
+<span class="prompt">Password: </span>cisco123
+<span class="prompt">S1# </span>conf t
+<span class="prompt">S1(config)# </span>banner motd ^ACCES_SSH_DEPUIS_LAPTOP1^
+<span class="prompt">S1(config)# </span>end
+<span class="prompt">S1# </span>write memory
+<span class="prompt">S1# </span>show running-config | include banner motd</pre>
+</div>
+
+<div class="callout spaced-block">
+<strong>À saisir :</strong> quelle différence vois-tu maintenant entre la configuration des lignes VTY de la partie Telnet et celle de la partie SSH ?
+<div class="answer-area">
+<textarea class="team-input answerbox-large persist-field" id="p3-answer" placeholder="Compare les deux états avec tes mots..."></textarea>
+</div>
+</div>
+
+<div class="proof callout spaced-block" data-proof-id="p3-proof-ssh-session">
+<div class="proof-head">
+<div><strong>Capture obligatoire :</strong> montrez la connexion <strong>SSH</strong> depuis <strong>Laptop1</strong> jusqu’au prompt <strong>S1#</strong>.</div>
+</div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty">
+<button class="btnCapture proofInsertLink" type="button">Insérer</button>
+ici la capture demandée.
+<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div>
+</div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden="" type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+
+<div class="proof callout spaced-block" data-proof-id="p3-proof-remote-change">
+<div class="proof-head">
+<div><strong>Capture obligatoire :</strong> montrez que le <strong>banner motd</strong> a bien été ajouté depuis <strong>Laptop1</strong> avec la commande <strong>show running-config | include banner motd</strong>.</div>
+</div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty">
+<button class="btnCapture proofInsertLink" type="button">Insérer</button>
+ici la capture demandée.
+<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div>
+</div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden="" type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="section-block qcm-section">
+<h3 class="section-title">QCM pratique de la partie 3</h3>
+<div class="section-body">
+<div class="qcm-score-panel">
+<div>Score de la partie 3 : <strong><span data-qcm-score-target="part3">0</span>/<span data-qcm-count-target="part3">3</span></strong></div>
+</div>
+
+<section class="section-block qcm-block" data-correct="crypto key generate rsa" data-part-score="part3" data-qcm-id="q8">
+<h3 class="section-title"><span class="qcm-badge">Question 8</span></h3>
+<div class="section-body">
+<p class="qcm-question">Quelle commande a servi sur <strong>S1</strong> pour générer les clés nécessaires à SSH ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q8" type="radio" value="ip ssh version 2"/><span class="qcm-option-text">ip ssh version 2</span></label>
+<label class="qcm-option"><input name="qcm_q8" type="radio" value="crypto key generate rsa"/><span class="qcm-option-text">crypto key generate rsa</span></label>
+<label class="qcm-option"><input name="qcm_q8" type="radio" value="service password-encryption"/><span class="qcm-option-text">service password-encryption</span></label>
+<label class="qcm-option"><input name="qcm_q8" type="radio" value="transport input ssh"/><span class="qcm-option-text">transport input ssh</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q8"></div>
+</div>
+</section>
+
+<section class="section-block qcm-block" data-correct="ssh" data-part-score="part3" data-qcm-id="q9">
+<h3 class="section-title"><span class="qcm-badge">Question 9</span></h3>
+<div class="section-body">
+<p class="qcm-question">Après migration, quelle valeur doit apparaître après <strong>transport input</strong> dans la section VTY ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q9" type="radio" value="telnet"/><span class="qcm-option-text">telnet</span></label>
+<label class="qcm-option"><input name="qcm_q9" type="radio" value="ssh"/><span class="qcm-option-text">ssh</span></label>
+<label class="qcm-option"><input name="qcm_q9" type="radio" value="all"/><span class="qcm-option-text">all</span></label>
+<label class="qcm-option"><input name="qcm_q9" type="radio" value="password-only"/><span class="qcm-option-text">password-only</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q9"></div>
+</div>
+</section>
+
+<section class="section-block qcm-block" data-correct="Le banner motd ajouté depuis Laptop1 apparaît dans running-config." data-part-score="part3" data-qcm-id="q10">
+<h3 class="section-title"><span class="qcm-badge">Question 10</span></h3>
+<div class="section-body">
+<p class="qcm-question">Quel élément prouve le mieux que <strong>Laptop1</strong> a bien configuré <strong>S1</strong> à distance en SSH ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q10" type="radio" value="Le switch redémarre automatiquement."/><span class="qcm-option-text">Le switch redémarre automatiquement.</span></label>
+<label class="qcm-option"><input name="qcm_q10" type="radio" value="Le banner motd ajouté depuis Laptop1 apparaît dans running-config."/><span class="qcm-option-text">Le banner motd ajouté depuis Laptop1 apparaît dans running-config.</span></label>
+<label class="qcm-option"><input name="qcm_q10" type="radio" value="Le nom de domaine disparaît."/><span class="qcm-option-text">Le nom de domaine disparaît.</span></label>
+<label class="qcm-option"><input name="qcm_q10" type="radio" value="Le port Gi0/1 passe en shutdown."/><span class="qcm-option-text">Le port Gi0/1 passe en shutdown.</span></label>
+</div>
+<div class="qcm-lock-status" data-qcm-feedback="q10"></div>
+</div>
+</section>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-4">
+<div class="part-header"><h2 class="part-title">Partie 4 — Bilan final</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p4-s1">Ce qui doit être visible avant l’export PDF</h3>
+<div class="section-body">
+<ul>
+<li>la topologie exacte avec les bons ports ;</li>
+<li>la correction de l’anomalie sur Laptop1 ;</li>
+<li>la preuve d’observation de la configuration Telnet ;</li>
+<li>la session Telnet réussie ;</li>
+<li>la configuration SSH active ;</li>
+<li>la différence VTY entre Telnet et SSH ;</li>
+<li>la session SSH réussie ;</li>
+<li>la preuve que S1 a bien été modifié à distance depuis Laptop1.</li>
+</ul>
+
+<div class="score-summary-card">
+<h4>Résultat du QCM pratique</h4>
+<div class="score-summary-grid">
+<div class="score-summary-item"><span>Partie 1</span><strong><span data-qcm-score-target="part1">0</span>/4</strong></div>
+<div class="score-summary-item"><span>Partie 2</span><strong><span data-qcm-score-target="part2">0</span>/3</strong></div>
+<div class="score-summary-item"><span>Partie 3</span><strong><span data-qcm-score-target="part3">0</span>/3</strong></div>
+<div class="score-summary-item total"><span>Total</span><strong><span id="qcmGrandTotal">0</span>/10</strong></div>
+</div>
+</div>
+
+<div class="table-wrap">
+<table class="capture-checklist-table">
+<thead>
+<tr>
+<th>Capture obligatoire</th>
+<th>Ce que la capture doit montrer</th>
+<th>Insérée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topologie Packet Tracer</td>
+<td>Les bons équipements, les bons noms, les bons câbles et les bons ports.</td>
+<td class="check-cell"><input aria-label="Topologie Packet Tracer" class="capture-check" data-proof-target="p1-proof-topology" type="checkbox"/></td>
+</tr>
+<tr>
+<td>Correction de Laptop1</td>
+<td>L’écran IP Configuration de Laptop1 après correction.</td>
+<td class="check-cell"><input aria-label="Correction de Laptop1" class="capture-check" data-proof-target="p1-proof-laptop-ip" type="checkbox"/></td>
+</tr>
+<tr>
+<td>Observation Telnet</td>
+<td>La sortie show running-config | section line vty avec l’accès Telnet visible.</td>
+<td class="check-cell"><input aria-label="Observation Telnet" class="capture-check" data-proof-target="p2-proof-vty-telnet" type="checkbox"/></td>
+</tr>
+<tr>
+<td>Session Telnet</td>
+<td>La connexion Telnet réussie depuis Laptop1 jusqu’au prompt S1#.</td>
+<td class="check-cell"><input aria-label="Session Telnet" class="capture-check" data-proof-target="p2-proof-telnet-session" type="checkbox"/></td>
+</tr>
+<tr>
+<td>Activation de SSH</td>
+<td>La sortie show ip ssh prouvant que SSH fonctionne sur S1.</td>
+<td class="check-cell"><input aria-label="Activation de SSH" class="capture-check" data-proof-target="p3-proof-ssh-config" type="checkbox"/></td>
+</tr>
+<tr>
+<td>Différence Telnet / SSH</td>
+<td>La sortie VTY montrant transport input ssh après migration.</td>
+<td class="check-cell"><input aria-label="Différence Telnet SSH" class="capture-check" data-proof-target="p3-proof-ssh-diff" type="checkbox"/></td>
+</tr>
+<tr>
+<td>Session SSH</td>
+<td>La connexion SSH réussie depuis Laptop1 jusqu’au prompt S1#.</td>
+<td class="check-cell"><input aria-label="Session SSH" class="capture-check" data-proof-target="p3-proof-ssh-session" type="checkbox"/></td>
+</tr>
+<tr>
+<td>Configuration distante</td>
+<td>Le banner motd visible dans running-config après modification depuis Laptop1.</td>
+<td class="check-cell"><input aria-label="Configuration distante" class="capture-check" data-proof-target="p3-proof-remote-change" type="checkbox"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout spaced-block">
+<strong>À saisir :</strong> résume en quelques lignes comment on passe, dans ce labo, d’un accès distant fonctionnel mais risqué à un accès distant plus sécuritaire et vérifiable.
+<div class="answer-area">
+<textarea class="team-input answerbox-large persist-field" id="p4-answer" placeholder="Écris ici ton bilan final..."></textarea>
+</div>
+</div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="grille-evaluation">
+<div class="part-header"><h2 class="part-title">Grille d’évaluation</h2></div>
+<div class="part-body">
+<div class="callout spaced-block">
+<strong>Référentiel lié :</strong> 00Q5 — Effectuer le déploiement d’un réseau informatique. La grille ci-dessous reprend le modèle fourni et l’associe aux critères de performance pertinents issus de la capture de compétences.
+</div>
+
+<div class="evaluation-wrap">
+<table class="eval-table">
+<colgroup>
+<col class="c0"/><col class="c1"/><col class="c2"/><col class="c3"/><col class="c4"/><col class="c5"/><col class="c6"/><col class="c7"/><col class="c8"/>
+</colgroup>
+<tbody>
+<tr>
+<td></td>
+<td colspan="7" class="block-title">Compétence 1 : Définir l’architecture, raccorder correctement les équipements et corriger l’accès au réseau local (25 points)</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="head">Critère d’évaluation</td>
+<td class="head">Niveau de maîtrise très faible</td>
+<td class="head">Niveau de maîtrise faible</td>
+<td class="head">Niveau de maîtrise acceptable</td>
+<td class="head">Niveau de maîtrise bon</td>
+<td class="head">Niveau de maîtrise très bon</td>
+<td class="head">Note</td>
+<td></td>
+</tr>
+
+<tr>
+<td></td>
+<td class="task">
+<span class="criterion-title">Tâche 1 :</span> Réalisation exacte de la topologie demandée dans Packet Tracer
+<br><br>
+<span class="criterion-title">Critères de performance :</span><br>
+1.4 – Diagramme d’architecture du réseau informatique local conforme au besoin.<br>
+2.1 – Positionnement et raccordement corrects des dispositifs d’interconnexion.
+</td>
+<td class="lvl">La topologie remise ne correspond pas au schéma demandé ou les raccordements sont absents.</td>
+<td class="lvl">La topologie est partiellement construite, mais plusieurs équipements, ports ou liaisons sont incorrects.</td>
+<td class="lvl">La topologie générale est reconnaissable, mais des erreurs de ports, de câblage ou de noms demeurent.</td>
+<td class="lvl">La topologie est presque complète et correcte, avec quelques imprécisions mineures.</td>
+<td class="lvl">La topologie respecte entièrement le schéma demandé, avec les bons noms, les bons ports, les bons câbles et les bons équipements.</td>
+<td class="note-box" rowspan="2"><span class="task-score" data-task-score="t1">0</span></td>
+<td></td>
+</tr>
+<tr class="points-row" data-task="t1">
+<td></td>
+<td class="pts pts-label">&nbsp;</td>
+<td class="pts selectable" data-score="1"><label class="choice"><input type="checkbox" data-task="t1" data-score="1"/><span>1</span></label></td>
+<td class="pts selectable" data-score="4"><label class="choice"><input type="checkbox" data-task="t1" data-score="4"/><span>4</span></label></td>
+<td class="pts selectable" data-score="7"><label class="choice"><input type="checkbox" data-task="t1" data-score="7"/><span>7</span></label></td>
+<td class="pts selectable" data-score="10"><label class="choice"><input type="checkbox" data-task="t1" data-score="10"/><span>10</span></label></td>
+<td class="pts selectable" data-score="12"><label class="choice"><input type="checkbox" data-task="t1" data-score="12"/><span>12</span></label></td>
+<td></td>
+</tr>
+
+<tr>
+<td></td>
+<td class="task">
+<span class="criterion-title">Tâche 2 :</span> Correction de l’anomalie sur Laptop1 et cohérence de l’accès au réseau
+<br><br>
+<span class="criterion-title">Critères de performance :</span><br>
+3.2 – Configuration correcte de l’accès au réseau.<br>
+3.3 – Notation claire des configurations effectuées.
+</td>
+<td class="lvl">L’anomalie n’est pas corrigée ou l’accès de Laptop1 reste non fonctionnel.</td>
+<td class="lvl">Une tentative de correction est visible, mais l’adresse, le masque ou la passerelle restent incohérents.</td>
+<td class="lvl">L’accès réseau devient partiellement cohérent, mais des erreurs de saisie ou de justification demeurent.</td>
+<td class="lvl">La correction est fonctionnelle et presque complète, avec une documentation globalement correcte.</td>
+<td class="lvl">La correction est juste, complète et clairement documentée dans les captures et la notation.</td>
+<td class="note-box bottom" rowspan="2"><span class="task-score" data-task-score="t2">0</span></td>
+<td></td>
+</tr>
+<tr class="points-row" data-task="t2">
+<td></td>
+<td class="pts pts-label">&nbsp;</td>
+<td class="pts selectable" data-score="1"><label class="choice"><input type="checkbox" data-task="t2" data-score="1"/><span>1</span></label></td>
+<td class="pts selectable" data-score="3"><label class="choice"><input type="checkbox" data-task="t2" data-score="3"/><span>3</span></label></td>
+<td class="pts selectable" data-score="5"><label class="choice"><input type="checkbox" data-task="t2" data-score="5"/><span>5</span></label></td>
+<td class="pts selectable" data-score="6"><label class="choice"><input type="checkbox" data-task="t2" data-score="6"/><span>6</span></label></td>
+<td class="pts selectable" data-score="13"><label class="choice"><input type="checkbox" data-task="t2" data-score="13"/><span>13</span></label></td>
+<td></td>
+</tr>
+
+<tr>
+<td></td>
+<td colspan="6" class="note-label">Note de compétence</td>
+<td class="note-value"><span data-competence-score="c1">0</span> /25</td>
+<td></td>
+</tr>
+
+<tr><td colspan="9" class="gap"></td></tr>
+
+<tr>
+<td></td>
+<td colspan="7" class="block-title">Compétence 2 : Configurer un accès distant, appliquer le correctif pertinent et valider le bon fonctionnement du réseau (75 points)</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td class="head">Critère d’évaluation</td>
+<td class="head">Niveau de maîtrise très faible</td>
+<td class="head">Niveau de maîtrise faible</td>
+<td class="head">Niveau de maîtrise acceptable</td>
+<td class="head">Niveau de maîtrise bon</td>
+<td class="head">Niveau de maîtrise très bon</td>
+<td class="head">Note</td>
+<td></td>
+</tr>
+
+<tr>
+<td></td>
+<td class="task">
+<span class="criterion-title">Tâche 3 :</span> Observation de la configuration Telnet et identification d’un risque réel
+<br><br>
+<span class="criterion-title">Critères de performance :</span><br>
+5.1 – Application rigoureuse des plans de tests.<br>
+5.2 – Pertinence des correctifs.
+</td>
+<td class="lvl">Aucune observation exploitable n’est fournie et le risque n’est pas identifié.</td>
+<td class="lvl">L’observation est incomplète ou imprécise et le risque indiqué reste vague.</td>
+<td class="lvl">Le risque principal est repéré, mais l’explication ou la preuve reste partielle.</td>
+<td class="lvl">Le risque lié à Telnet est correctement observé et expliqué, avec des preuves généralement suffisantes.</td>
+<td class="lvl">L’observation est rigoureuse, le risque est clairement formulé et la preuve fournie soutient parfaitement la réponse.</td>
+<td class="note-box" rowspan="2"><span class="task-score" data-task-score="t3">0</span></td>
+<td></td>
+</tr>
+<tr class="points-row" data-task="t3">
+<td></td>
+<td class="pts pts-label">&nbsp;</td>
+<td class="pts selectable" data-score="2"><label class="choice"><input type="checkbox" data-task="t3" data-score="2"/><span>2</span></label></td>
+<td class="pts selectable" data-score="7"><label class="choice"><input type="checkbox" data-task="t3" data-score="7"/><span>7</span></label></td>
+<td class="pts selectable" data-score="12"><label class="choice"><input type="checkbox" data-task="t3" data-score="12"/><span>12</span></label></td>
+<td class="pts selectable" data-score="16"><label class="choice"><input type="checkbox" data-task="t3" data-score="16"/><span>16</span></label></td>
+<td class="pts selectable" data-score="20"><label class="choice"><input type="checkbox" data-task="t3" data-score="20"/><span>20</span></label></td>
+<td></td>
+</tr>
+
+<tr>
+<td></td>
+<td class="task">
+<span class="criterion-title">Tâche 4 :</span> Migration de Telnet vers SSH sur S1
+<br><br>
+<span class="criterion-title">Critères de performance :</span><br>
+4.2 – Configuration correcte des services.<br>
+2.2 – Configuration correcte des dispositifs d’interconnexion.
+</td>
+<td class="lvl">La configuration SSH est absente ou non fonctionnelle.</td>
+<td class="lvl">Une partie de la configuration SSH est présente, mais l’accès distant reste bloqué ou incohérent.</td>
+<td class="lvl">La migration vers SSH fonctionne partiellement, avec plusieurs réglages encore imprécis.</td>
+<td class="lvl">La configuration SSH fonctionne correctement dans l’ensemble, malgré quelques détails mineurs.</td>
+<td class="lvl">La migration est complète, propre et parfaitement fonctionnelle, avec les bonnes commandes et la bonne logique VTY.</td>
+<td class="note-box" rowspan="2"><span class="task-score" data-task-score="t4">0</span></td>
+<td></td>
+</tr>
+<tr class="points-row" data-task="t4">
+<td></td>
+<td class="pts pts-label">&nbsp;</td>
+<td class="pts selectable" data-score="2"><label class="choice"><input type="checkbox" data-task="t4" data-score="2"/><span>2</span></label></td>
+<td class="pts selectable" data-score="8"><label class="choice"><input type="checkbox" data-task="t4" data-score="8"/><span>8</span></label></td>
+<td class="pts selectable" data-score="14"><label class="choice"><input type="checkbox" data-task="t4" data-score="14"/><span>14</span></label></td>
+<td class="pts selectable" data-score="18"><label class="choice"><input type="checkbox" data-task="t4" data-score="18"/><span>18</span></label></td>
+<td class="pts selectable" data-score="22"><label class="choice"><input type="checkbox" data-task="t4" data-score="22"/><span>22</span></label></td>
+<td></td>
+</tr>
+
+<tr>
+<td></td>
+<td class="task">
+<span class="criterion-title">Tâche 5 :</span> Validation finale de l’accès SSH et preuve de configuration distante depuis Laptop1
+<br><br>
+<span class="criterion-title">Critères de performance :</span><br>
+5.1 – Application rigoureuse des plans de tests.<br>
+5.2 – Pertinence des correctifs.<br>
+5.3 – Fonctionnement optimal du réseau.
+</td>
+<td class="lvl">Le test final n’aboutit pas et aucune preuve exploitable n’est fournie.</td>
+<td class="lvl">La validation finale reste incomplète ou instable, avec des preuves peu concluantes.</td>
+<td class="lvl">La connexion SSH est démontrée, mais la preuve de modification distante ou de validation reste partielle.</td>
+<td class="lvl">La validation finale est concluante et prouve presque entièrement le bon fonctionnement du réseau et de l’accès distant.</td>
+<td class="lvl">La validation finale est complète : SSH fonctionne, la modification distante est prouvée, et le réseau répond correctement aux tests attendus.</td>
+<td class="note-box bottom" rowspan="2"><span class="task-score" data-task-score="t5">0</span></td>
+<td></td>
+</tr>
+<tr class="points-row" data-task="t5">
+<td></td>
+<td class="pts pts-label">&nbsp;</td>
+<td class="pts selectable" data-score="2"><label class="choice"><input type="checkbox" data-task="t5" data-score="2"/><span>2</span></label></td>
+<td class="pts selectable" data-score="8"><label class="choice"><input type="checkbox" data-task="t5" data-score="8"/><span>8</span></label></td>
+<td class="pts selectable" data-score="13"><label class="choice"><input type="checkbox" data-task="t5" data-score="13"/><span>13</span></label></td>
+<td class="pts selectable" data-score="20"><label class="choice"><input type="checkbox" data-task="t5" data-score="20"/><span>20</span></label></td>
+<td class="pts selectable" data-score="23"><label class="choice"><input type="checkbox" data-task="t5" data-score="23"/><span>23</span></label></td>
+<td></td>
+</tr>
+
+<tr>
+<td></td>
+<td colspan="6" class="note-label">Note de compétence</td>
+<td class="note-value"><span data-competence-score="c2">0</span> /65</td>
+<td></td>
+</tr>
+
+<tr><td colspan="9" class="gap"></td></tr>
+
+<tr>
+<td></td>
+<td colspan="6" class="total-label">Total final</td>
+<td class="total-value"><span id="grand-total">0</span> /90</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="card" id="export">
+<h2>Exporter en PDF</h2>
+<ul class="list">
+<li>Vérifiez que le <strong>code de validation</strong> est visible dans la page.</li>
+<li>Vérifiez que toutes les captures obligatoires sont visibles.</li>
+<li>Vérifiez que vos réponses rédigées, les réponses du QCM pratique et la grille d’évaluation sont bien présentes.</li>
+<li>Cliquez sur <strong>Exporter en PDF</strong>, puis choisissez <strong>Enregistrer en PDF</strong>.</li>
+<li>Remettez ensuite le fichier PDF selon la consigne donnée.</li>
+</ul>
+<div aria-label="Export" class="exportbar exportbar-spaced render-export">
+<button class="actionbtn" id="exportPdf" type="button">Exporter en PDF</button>
+</div>
+<div class="callout spaced-block export-callout">
+<strong>Important :</strong> si une capture, une réponse, le code de validation ou la grille d’évaluation n’apparaît pas dans la page avant l’export, cet élément n’apparaîtra pas dans le PDF.
+</div>
+</section>
+
+<footer class="course-footer">
+<div class="course-footer-left">Version 2026</div>
+<div class="course-footer-right">© <a class="footer-author-link" href="droits.html">Anis Ghaieb</a> — Support pédagogique original — Tous droits réservés</div>
+</footer>
+
+<div aria-hidden="true" class="export-confirm-overlay" hidden="" id="exportConfirmOverlay">
+<div aria-labelledby="exportConfirmTitle" aria-modal="true" class="export-confirm-dialog" role="dialog">
+<h2 class="export-confirm-title" id="exportConfirmTitle">Captures obligatoires manquantes</h2>
+<p class="export-confirm-text" id="exportConfirmMessage"></p>
+<div class="export-confirm-actions">
+<button class="actionbtn" id="exportCancel" type="button">Retourner au labo</button>
+<button class="actionbtn primary" id="exportContinue" type="button">Poursuivre l’export</button>
+</div>
+</div>
+</div>
+
+<div class="code-help-tooltip" hidden="" id="codeHelpTooltip"></div>
+</main>
+</body>
+</html>
